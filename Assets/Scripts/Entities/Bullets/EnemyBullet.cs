@@ -17,7 +17,7 @@ public class EnemyBullet : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             PlayerController player = collision.gameObject.GetComponent<PlayerController>();
-            if (player) player.Die();
+            if (player) player.TakeDamage(1);
             gameObject.SetActive(false);
         }
     }

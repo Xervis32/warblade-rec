@@ -30,6 +30,20 @@ public class PlayerBulletsPool : MonoBehaviour
         pool.Add(obj);
     }
 
+    public void DestroyExistingBullet(int numberOfBullets)
+    {
+        for (int i = pool.Count - 1; i >= 0 && numberOfBullets > 0; i--)
+        {
+            if (!pool[i].activeSelf)
+            {
+                Destroy(pool[i]);
+                pool.RemoveAt(i);
+
+                numberOfBullets--;
+            }
+        }
+    }
+
     public GameObject GetPooledObject()
     {
         foreach (GameObject obj in pool)

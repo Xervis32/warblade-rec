@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,8 +7,11 @@ public class PlayerController : Entity
 {
     public static PlayerController Instance;
 
-    private Animator anim;
+    private Animator playerAnimator;
+    private CapsuleCollider2D playerCollider;
     [SerializeField] private PlayerBulletsPool bulletPool;
+
+    public bool isDead = false;
 
     [Header("Stats")]
     [SerializeField] private float moveSpeed;
@@ -20,7 +25,8 @@ public class PlayerController : Entity
     protected override void Awake()
     {
         base.Awake();
-        anim = GetComponent<Animator>();
+        playerAnimator = GetComponent<Animator>();
+        playerCollider = GetComponent<CapsuleCollider2D>();
      
         if (Instance != null)
         {
@@ -39,20 +45,32 @@ public class PlayerController : Entity
 
     protected override void Update()
     {
+        if (isDead)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         rb.linearVelocity = moveInput * moveSpeed;
-        anim.SetFloat("xVelocity", rb.linearVelocity.x);
+        playerAnimator.SetFloat("xVelocity", rb.linearVelocity.x);
     }
 
     private void OnMove(InputValue value)
     {
-        moveInput = value.Get<Vector2>();
+        if (!isDead)
+        { 
+            moveInput = value.Get<Vector2>();
+        }
     }
 
     private void OnFire(InputValue value)
     {
-        if (value.isPressed)
+        if (!isDead)
         {
-            Shoot();
+            if (value.isPressed)
+            {
+                Shoot();
+            }
         }
     }
 
@@ -67,6 +85,44 @@ public class PlayerController : Entity
         }
     }
 
+    public override void TakeDamage(int damage)
+    {
+        //if (noArmor)
+        RemoveHp();
+        isDead = true;
+        moveInput = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
+
+        spriteRenderer.enabled = false;
+        playerCollider.enabled = false;
+        //Instantiate(destroyEffect)
+        //PlaySound;
+
+        StartCoroutine(Respawn());
+    }
+
+    private IEnumerator Respawn()
+    {
+        yield return new WaitForSeconds(2);
+
+        RemoveSpeed();
+        RemoveBullet(Convert.ToInt32(bullets * 0.15f));
+        transform.position = new Vector3(0, -4.35f, 0);
+        isDead = false;
+        spriteRenderer.enabled = true;
+        playerCollider.enabled = true;
+    }
+
+    public void AddHp()
+    {
+
+    }
+
+    public void RemoveHp()
+    {
+
+    }
+
     public void AddBullet()
     {
         if (bullets < maxBullets)
@@ -79,6 +135,18 @@ public class PlayerController : Entity
         }
     }
 
+    public void RemoveBullet(int numberOfBullets)
+    {
+        if (bullets > 5)
+        {
+            bullets -= numberOfBullets;
+            bulletPool.DestroyExistingBullet(numberOfBullets);
+        } else
+        {
+            return;
+        }
+    }
+
     public void AddSpeed()
     {
         if (moveSpeed < maxMoveSpeed)
@@ -88,6 +156,18 @@ public class PlayerController : Entity
         else
         {
             //score += 25000;
+        }
+    }
+
+    public void RemoveSpeed()
+    {
+        if (moveSpeed > 1.6f)
+        {
+            moveSpeed *= 0.8f;
+        }
+        else
+        {
+            return;
         }
     }
 }

@@ -18,7 +18,6 @@ public class Entity : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         entityVfx = GetComponent<Entity_FVX>();
-        hp = maxHp;
     }
 
     protected virtual void Start()
