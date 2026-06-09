@@ -7,11 +7,6 @@ public class Entity : MonoBehaviour
     protected SpriteRenderer spriteRenderer;
     protected Entity_FVX entityVfx;
     [SerializeField] protected AudioSource destroySound;
-    [SerializeField] protected ObjectPooler destroyEffectPool;
-
-    [SerializeField] protected int maxHp;
-    [SerializeField] protected int hp;
-    
 
     protected virtual void Awake()
     {
@@ -29,28 +24,5 @@ public class Entity : MonoBehaviour
     protected virtual void Update()
     {
         
-    }
-
-    public virtual void TakeDamage(int damage)
-    {
-        hp -= damage;
-        //AudioManager.Instance.PlaySound(hitSound);
-        if (hp > 0)
-        {
-            entityVfx.PlayOnDamageVfx();
-        } else
-        {
-            Die();
-        }
-    }
-
-    public virtual void Die()
-    {
-        //AudioManager.Instance.PlaySound(destroySound);
-        GameObject destroyEffect = destroyEffectPool.GetPooledObject();
-        destroyEffect.transform.position = transform.position;
-        destroyEffect.transform.rotation = transform.rotation;
-        destroyEffect.SetActive(true);
-        Destroy(gameObject);
     }
 }

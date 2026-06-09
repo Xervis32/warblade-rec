@@ -2,9 +2,11 @@ using UnityEngine;
 
 public class Enemy : Entity
 {
-
+    [SerializeField] private ObjectPooler destroyEffectPool;
     [SerializeField] private ObjectPooler bulletPool;
 
+    [SerializeField] protected int maxHp;
+    [SerializeField] protected int hp;
     private float shootInterval;
     private float shootTimer;
     private bool idle = true;
@@ -54,11 +56,30 @@ public class Enemy : Entity
         shootTimer = shootInterval;
     }
 
-    public override void Die()
+    public virtual void TakeDamage(int damage)
     {
+        hp -= damage;
+        //AudioManager.Instance.PlaySound(hitSound);
+        if (hp > 0)
+        {
+            entityVfx.PlayOnDamageVfx();
+        }
+        else
+        {
+            Die();
+        }
+    }
+
+    public virtual void Die()
+    {
+        //AudioManager.Instance.PlaySound(destroySound);
         //score =+ points;
         randomDrop.Drop();
-        base.Die();
+        GameObject destroyEffect = destroyEffectPool.GetPooledObject();
+        destroyEffect.transform.position = transform.position;
+        destroyEffect.transform.rotation = transform.rotation;
+        destroyEffect.SetActive(true);
+        Destroy(gameObject);
     }
 
     private void EnterIdle()

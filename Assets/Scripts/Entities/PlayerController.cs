@@ -15,6 +15,8 @@ public class PlayerController : Entity
 
     [Header("Stats")]
     [SerializeField] private float moveSpeed;
+    [SerializeField] private int lifes;
+    private int maxLifes = 4;
     public int bullets;
     public float bulletSpeed;
     private int maxMoveSpeed = 8;
@@ -85,10 +87,10 @@ public class PlayerController : Entity
         }
     }
 
-    public override void TakeDamage(int damage)
+    public void TakeDamage(int damage)
     {
         //if (noArmor)
-        RemoveHp();
+        RemoveLife();
         isDead = true;
         moveInput = Vector2.zero;
         rb.linearVelocity = Vector2.zero;
@@ -113,12 +115,12 @@ public class PlayerController : Entity
         playerCollider.enabled = true;
     }
 
-    public void AddHp()
+    public void AddLife()
     {
 
     }
 
-    public void RemoveHp()
+    public void RemoveLife()
     {
 
     }
