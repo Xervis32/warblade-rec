@@ -73,7 +73,7 @@ public class Enemy : Entity
     public virtual void Die()
     {
         //AudioManager.Instance.PlaySound(destroySound);
-        //score =+ points;
+        ScoreManager.Instance.AddScore(points);
         randomDrop.Drop();
         GameObject destroyEffect = destroyEffectPool.GetPooledObject();
         destroyEffect.transform.position = transform.position;

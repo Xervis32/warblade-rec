@@ -9,6 +9,7 @@ public class PlayerController : Entity
 
     private Animator playerAnimator;
     private CapsuleCollider2D playerCollider;
+    [SerializeField] private GameObject destroyEffect;
     [SerializeField] private PlayerBulletsPool bulletPool;
 
     public bool isDead = false;
@@ -94,13 +95,18 @@ public class PlayerController : Entity
         isDead = true;
         moveInput = Vector2.zero;
         rb.linearVelocity = Vector2.zero;
-
         spriteRenderer.enabled = false;
         playerCollider.enabled = false;
-        //Instantiate(destroyEffect)
+        Instantiate(destroyEffect, transform);
         //PlaySound;
-
-        StartCoroutine(Respawn());
+        if (lifes <= 0)
+        {
+            GameManager.Instance.GameOver();
+        } 
+        else
+        { 
+            StartCoroutine(Respawn());
+        }
     }
 
     private IEnumerator Respawn()
@@ -117,12 +123,24 @@ public class PlayerController : Entity
 
     public void AddLife()
     {
-
+        if (lifes < maxLifes)
+        {
+            lifes += 1;
+            //Zmiana UI
+        }
+        else
+        {
+            ScoreManager.Instance.AddScore(1000000);
+        }
     }
 
     public void RemoveLife()
     {
-
+        if (lifes > 0)
+        {
+            lifes -= 1;
+            //Zmiana UI
+        }
     }
 
     public void AddBullet()
@@ -131,9 +149,10 @@ public class PlayerController : Entity
         {
             bullets += 1;
             bulletPool.CreateNewBullet();
-        } else
+        } 
+        else
         {
-            //score += 25000;
+            ScoreManager.Instance.AddScore(25000);
         }
     }
 
@@ -143,7 +162,8 @@ public class PlayerController : Entity
         {
             bullets -= numberOfBullets;
             bulletPool.DestroyExistingBullet(numberOfBullets);
-        } else
+        } 
+        else
         {
             return;
         }
@@ -157,7 +177,7 @@ public class PlayerController : Entity
         }
         else
         {
-            //score += 25000;
+            ScoreManager.Instance.AddScore(25000);
         }
     }
 

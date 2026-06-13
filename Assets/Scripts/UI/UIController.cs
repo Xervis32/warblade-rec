@@ -1,11 +1,11 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class UIController : MonoBehaviour
 {
     public static UIController Instance;
 
-    [SerializeField] private TMP_Text experienceText;
     public GameObject pausePanel;
 
     private void Awake()
@@ -18,10 +18,5 @@ public class UIController : MonoBehaviour
         {
             Instance = this;
         }
-    }
-
-    public void UpdateExperience(float value)
-    {
-        
     }
 }

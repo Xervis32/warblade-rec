@@ -6,6 +6,8 @@ public class Entity : MonoBehaviour
     protected Rigidbody2D rb;
     protected SpriteRenderer spriteRenderer;
     protected Entity_FVX entityVfx;
+
+    [Header("System")]
     [SerializeField] protected AudioSource destroySound;
 
     protected virtual void Awake()
