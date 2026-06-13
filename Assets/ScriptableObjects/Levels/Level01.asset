@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dc39c6434c59464d9f45f184fedf61e, type: 3}
+  m_Name: Level01
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  levelName: 01
+  waves:
+  - enemies:
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      pathIndex: 0
+      formationSlotIndex: 0
+      spawnDelay: 0
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      pathIndex: 1
+      formationSlotIndex: 9
+      spawnDelay: 0.2
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      pathIndex: 0
+      formationSlotIndex: 1
+      spawnDelay: 0
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      pathIndex: 1
+      formationSlotIndex: 10
+      spawnDelay: 0.2
+    startDelay: 0
+  levelStartDelay: 2

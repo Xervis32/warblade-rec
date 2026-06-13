@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Enemy : Entity
@@ -9,10 +10,14 @@ public class Enemy : Entity
     [SerializeField] protected int hp;
     private float shootInterval;
     private float shootTimer;
-    private bool idle = true;
     public int points;
-    
-    private Vector3 endPosition;
+
+    private Transform path;
+    private Transform formationSlot;
+
+    private int currentPoint;
+    private bool enteringFormation;
+    private bool inFormation;
 
     protected RandomDrop randomDrop;
 
@@ -22,17 +27,15 @@ public class Enemy : Entity
         randomDrop = GetComponent<RandomDrop>();
     }
 
-    protected override void Start()
-    {
-        shootTimer = Random.Range(1f, 10f); ;
-        EnterIdle();
-    }
-
     protected override void Update()
     {
-        if (idle)
+        if (enteringFormation)
         {
-            transform.position = endPosition + Vector3.right * Mathf.Sin(Time.time * 6) * 0.05f;
+            MoveAlongPath();
+        }
+        else
+        {
+            FormationMovement();
         }
         
         if (shootTimer > 0)
@@ -44,6 +47,16 @@ public class Enemy : Entity
             Shoot();
 
         }
+    }
+
+    public void Initialize(Transform path, Transform formationSlot)
+    {
+        this.path = path;
+        this.formationSlot = formationSlot;
+
+        currentPoint = 0;
+        enteringFormation = true;
+        shootTimer = Random.Range(1f, 6f);
     }
 
     private void Shoot()
@@ -82,9 +95,41 @@ public class Enemy : Entity
         Destroy(gameObject);
     }
 
-    private void EnterIdle()
+    private void MoveAlongPath()
     {
-        endPosition = transform.position;
-        idle = true;
+        Transform target = path.GetChild(currentPoint);
+        transform.position = Vector2.MoveTowards(transform.position, target.position, 2f * Time.deltaTime);
+
+        if (Vector2.Distance(transform.position, target.position) < 0.1f)
+        {
+            currentPoint++;
+            if (currentPoint >= path.childCount)
+            {
+                StartCoroutine(MoveToFormation());
+            }
+        }
+    }
+
+    private IEnumerator MoveToFormation()
+    {
+        enteringFormation = false;
+        
+        while(Vector2.Distance(transform.position, formationSlot.position) > 0.1f)
+        {
+            transform.position = Vector2.MoveTowards(transform.position, formationSlot.position, 2f * Time.deltaTime);
+            yield return null;
+        }
+
+        transform.position = formationSlot.position;
+
+        inFormation = true;
+    }
+
+    private void FormationMovement()
+    {
+        if (inFormation)
+        {
+            transform.position = formationSlot.position + Vector3.right * Mathf.Sin(Time.time * 6) * 0.05f;
+        }
     }
 }
