@@ -4,5 +4,5 @@ using UnityEngine;
 public class WaveData
 {
     public EnemySpawnEntry[] enemies;
-    public float startDelay;
+    public float waveStartDelay;
 }

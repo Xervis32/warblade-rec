@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,11 +9,9 @@ public class PlayerController : Entity
     public static PlayerController Instance;
 
     private Animator playerAnimator;
-    private CapsuleCollider2D playerCollider;
+    private PolygonCollider2D playerCollider;
     [SerializeField] private GameObject destroyEffect;
     [SerializeField] private PlayerBulletsPool bulletPool;
-
-    public bool isDead = false;
 
     [Header("Stats")]
     [SerializeField] private float moveSpeed;
@@ -23,13 +22,23 @@ public class PlayerController : Entity
     private int maxMoveSpeed = 8;
     private int maxBullets = 30;
 
+    public bool isDead = false;
+
+    [Header("Shooting")]
+    [SerializeField] private float fireCooldown = 0.2f;
+    [SerializeField] private bool autoFireEnabled = false;
+
+    private float nextShootTime;
+    private bool isFireButtonHeld; 
+
     private Vector2 moveInput;
+
 
     protected override void Awake()
     {
         base.Awake();
         playerAnimator = GetComponent<Animator>();
-        playerCollider = GetComponent<CapsuleCollider2D>();
+        playerCollider = GetComponent<PolygonCollider2D>();
      
         if (Instance != null)
         {
@@ -56,6 +65,11 @@ public class PlayerController : Entity
 
         rb.linearVelocity = moveInput * moveSpeed;
         playerAnimator.SetFloat("xVelocity", rb.linearVelocity.x);
+
+        if (isFireButtonHeld && autoFireEnabled)
+        {
+            Shoot();
+        }
     }
 
     private void OnMove(InputValue value)
@@ -68,17 +82,27 @@ public class PlayerController : Entity
 
     private void OnFire(InputValue value)
     {
-        if (!isDead)
+        if (isDead)
         {
-            if (value.isPressed)
-            {
-                Shoot();
-            }
+            return;
+        }
+
+        isFireButtonHeld = value.isPressed;
+
+        if (isFireButtonHeld && !autoFireEnabled)
+        {
+            Shoot();
         }
     }
 
     private void Shoot()
     {
+        if (Time.time < nextShootTime)
+        {
+            return;
+        }
+
+        nextShootTime = Time.time + fireCooldown;
         //AudioManager.Instance.PlaySound(AudioManager.Instance.shoot);
         if (bulletPool.GetPooledObject() != null)
         {
@@ -163,10 +187,6 @@ public class PlayerController : Entity
             bullets -= numberOfBullets;
             bulletPool.DestroyExistingBullet(numberOfBullets);
         } 
-        else
-        {
-            return;
-        }
     }
 
     public void AddSpeed()
@@ -186,10 +206,6 @@ public class PlayerController : Entity
         if (moveSpeed > 1.6f)
         {
             moveSpeed *= 0.8f;
-        }
-        else
-        {
-            return;
         }
     }
 }

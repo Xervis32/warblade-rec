@@ -21,15 +21,65 @@ MonoBehaviour:
       spawnDelay: 0
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
       pathIndex: 1
-      formationSlotIndex: 9
-      spawnDelay: 0.2
+      formationSlotIndex: 13
+      spawnDelay: 0.4
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
       pathIndex: 0
       formationSlotIndex: 1
       spawnDelay: 0
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
       pathIndex: 1
+      formationSlotIndex: 12
+      spawnDelay: 0.4
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      pathIndex: 0
+      formationSlotIndex: 2
+      spawnDelay: 0
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      pathIndex: 1
+      formationSlotIndex: 11
+      spawnDelay: 0.4
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      pathIndex: 0
+      formationSlotIndex: 3
+      spawnDelay: 0
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      pathIndex: 1
       formationSlotIndex: 10
-      spawnDelay: 0.2
-    startDelay: 0
-  levelStartDelay: 2
+      spawnDelay: 0.4
+    waveStartDelay: 0
+  - enemies:
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      pathIndex: 0
+      formationSlotIndex: 5
+      spawnDelay: 0
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      pathIndex: 1
+      formationSlotIndex: 17
+      spawnDelay: 0.4
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      pathIndex: 0
+      formationSlotIndex: 6
+      spawnDelay: 0
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      pathIndex: 1
+      formationSlotIndex: 16
+      spawnDelay: 0.4
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      pathIndex: 0
+      formationSlotIndex: 7
+      spawnDelay: 0
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      pathIndex: 1
+      formationSlotIndex: 15
+      spawnDelay: 0.4
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      pathIndex: 0
+      formationSlotIndex: 8
+      spawnDelay: 0
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      pathIndex: 1
+      formationSlotIndex: 14
+      spawnDelay: 0.4
+    waveStartDelay: 8
+  levelStartDelay: 1

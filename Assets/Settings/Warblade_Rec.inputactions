@@ -21,7 +21,7 @@
                     "id": "9390823a-07a5-4dca-a48e-562ce8ceb953",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "Press",
+                    "interactions": "Press(behavior=2)",
                     "initialStateCheck": false
                 }
             ],

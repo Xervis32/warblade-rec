@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class Enemy : Entity
 {
-    [SerializeField] private ObjectPooler destroyEffectPool;
-    [SerializeField] private ObjectPooler bulletPool;
+    [SerializeField] private GameObject destroyEffectPrefab;
+    [SerializeField] private GameObject bulletPrefab;
 
     [SerializeField] protected int maxHp;
     [SerializeField] protected int hp;
@@ -56,15 +56,13 @@ public class Enemy : Entity
 
         currentPoint = 0;
         enteringFormation = true;
-        shootTimer = Random.Range(1f, 6f);
+        shootTimer = Random.Range(2f, 10f);
     }
 
     private void Shoot()
     {
         //AudioManager.Instance.PlaySound(AudioManager.Instance.shoot);
-        GameObject bullet = bulletPool.GetPooledObject();
-        bullet.transform.position = new Vector2(transform.position.x, transform.position.y -0.5f);
-        bullet.SetActive(true);
+        Instantiate(bulletPrefab, new Vector2(transform.position.x, transform.position.y - 0.5f), Quaternion.Euler(new Vector3(0, 0, -180)));
         shootInterval = Random.Range(0.5f, 10f);
         shootTimer = shootInterval;
     }
@@ -88,16 +86,19 @@ public class Enemy : Entity
         //AudioManager.Instance.PlaySound(destroySound);
         ScoreManager.Instance.AddScore(points);
         randomDrop.Drop();
-        GameObject destroyEffect = destroyEffectPool.GetPooledObject();
-        destroyEffect.transform.position = transform.position;
-        destroyEffect.transform.rotation = transform.rotation;
-        destroyEffect.SetActive(true);
+        Instantiate(destroyEffectPrefab, transform.position, transform.rotation);
         Destroy(gameObject);
     }
 
     private void MoveAlongPath()
     {
         Transform target = path.GetChild(currentPoint);
+        
+        Vector2 direction = target.position - transform.position;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + 90f;
+
+        Quaternion targetRotation = Quaternion.Euler(0f, 0f, angle);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, 360f * Time.deltaTime);
         transform.position = Vector2.MoveTowards(transform.position, target.position, 2f * Time.deltaTime);
 
         if (Vector2.Distance(transform.position, target.position) < 0.1f)
@@ -116,7 +117,8 @@ public class Enemy : Entity
         
         while(Vector2.Distance(transform.position, formationSlot.position) > 0.1f)
         {
-            transform.position = Vector2.MoveTowards(transform.position, formationSlot.position, 2f * Time.deltaTime);
+            transform.position = Vector2.MoveTowards(transform.position, formationSlot.position, 3f * Time.deltaTime);
+            transform.rotation = formationSlot.rotation;
             yield return null;
         }
 

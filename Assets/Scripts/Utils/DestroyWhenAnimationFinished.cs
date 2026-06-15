@@ -13,6 +13,6 @@ public class DestroyWhenAnimationFinished : MonoBehaviour
     IEnumerator Deactivate()
     {
         yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length);
-        gameObject.SetActive(false);
+        Destroy(gameObject);
     }
 }

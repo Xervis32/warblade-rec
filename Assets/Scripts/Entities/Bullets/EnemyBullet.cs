@@ -8,7 +8,7 @@ public class EnemyBullet : MonoBehaviour
         transform.position += new Vector3(0f, -3f * Time.deltaTime);
         if (transform.position.y < -5.5f)
         {
-            gameObject.SetActive(false);
+            Destroy(gameObject);
         }
     }
 
@@ -18,7 +18,7 @@ public class EnemyBullet : MonoBehaviour
         {
             PlayerController player = collision.gameObject.GetComponent<PlayerController>();
             if (player) player.TakeDamage(1);
-            gameObject.SetActive(false);
+            Destroy(gameObject);
         }
     }
 }

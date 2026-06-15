@@ -46,13 +46,13 @@ public class LevelManager : MonoBehaviour
                 continue;
             }
 
+            yield return new WaitForSeconds(wave.waveStartDelay);
+
             foreach (EnemySpawnEntry entry in wave.enemies)
             {
                 SpawnEnemy(entry);
                 yield return new WaitForSeconds(entry.spawnDelay);
             }
-
-            yield return new WaitForSeconds(wave.startDelay);
         }
     }
 
