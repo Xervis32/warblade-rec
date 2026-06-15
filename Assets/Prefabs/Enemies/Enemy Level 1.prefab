@@ -51,8 +51,8 @@ MonoBehaviour:
   destroySound: {fileID: 0}
   destroyEffectPrefab: {fileID: 1079116030187546333, guid: 32ab970a957fbbd44a2c50083ffa49f5, type: 3}
   bulletPrefab: {fileID: 705186111275671812, guid: 18cfe6cf02e054748a128076af49685b, type: 3}
-  maxHp: 3
-  hp: 3
+  maxHp: 1
+  hp: 1
   points: 100
 --- !u!212 &1937226262325471666
 SpriteRenderer:

@@ -50,8 +50,8 @@ public class LevelManager : MonoBehaviour
 
             foreach (EnemySpawnEntry entry in wave.enemies)
             {
-                SpawnEnemy(entry);
                 yield return new WaitForSeconds(entry.spawnDelay);
+                SpawnEnemy(entry);
             }
         }
     }
@@ -63,8 +63,8 @@ public class LevelManager : MonoBehaviour
             Debug.LogError("Enemy prefab is null in spawn entry.");
             return;
         }
-        Transform path = pathManager.GetPath(entry.pathIndex);
-        Transform formationSlot = formationManager.GetFormationSlot(entry.formationSlotIndex);
+        Transform path = pathManager.GetPath(entry.side, entry.pathIndex);
+        Transform formationSlot = formationManager.GetFormationSlot(entry.side, entry.row, entry.column);
         if (path == null || formationSlot == null)
         {
             Debug.LogError("Invalid path or formation slot index in spawn entry.");

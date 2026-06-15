@@ -16,70 +16,64 @@ MonoBehaviour:
   waves:
   - enemies:
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      side: 0
       pathIndex: 0
-      formationSlotIndex: 0
+      row: 1
+      column: 0
       spawnDelay: 0
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      pathIndex: 1
-      formationSlotIndex: 13
-      spawnDelay: 0.4
-    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      side: 1
       pathIndex: 0
-      formationSlotIndex: 1
+      row: 1
+      column: 0
       spawnDelay: 0
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      pathIndex: 1
-      formationSlotIndex: 12
+      side: 0
+      pathIndex: 0
+      row: 1
+      column: 1
       spawnDelay: 0.4
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      side: 1
       pathIndex: 0
-      formationSlotIndex: 2
+      row: 1
+      column: 1
       spawnDelay: 0
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      pathIndex: 1
-      formationSlotIndex: 11
+      side: 0
+      pathIndex: 0
+      row: 1
+      column: 2
       spawnDelay: 0.4
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      side: 1
       pathIndex: 0
-      formationSlotIndex: 3
+      row: 1
+      column: 2
       spawnDelay: 0
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      pathIndex: 1
-      formationSlotIndex: 10
+      side: 0
+      pathIndex: 0
+      row: 1
+      column: 3
       spawnDelay: 0.4
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      side: 1
+      pathIndex: 0
+      row: 1
+      column: 3
+      spawnDelay: 0
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      side: 0
+      pathIndex: 0
+      row: 1
+      column: 4
+      spawnDelay: 0.4
+    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
+      side: 1
+      pathIndex: 0
+      row: 1
+      column: 4
+      spawnDelay: 0
     waveStartDelay: 0
-  - enemies:
-    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      pathIndex: 0
-      formationSlotIndex: 5
-      spawnDelay: 0
-    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      pathIndex: 1
-      formationSlotIndex: 17
-      spawnDelay: 0.4
-    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      pathIndex: 0
-      formationSlotIndex: 6
-      spawnDelay: 0
-    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      pathIndex: 1
-      formationSlotIndex: 16
-      spawnDelay: 0.4
-    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      pathIndex: 0
-      formationSlotIndex: 7
-      spawnDelay: 0
-    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      pathIndex: 1
-      formationSlotIndex: 15
-      spawnDelay: 0.4
-    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      pathIndex: 0
-      formationSlotIndex: 8
-      spawnDelay: 0
-    - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      pathIndex: 1
-      formationSlotIndex: 14
-      spawnDelay: 0.4
-    waveStartDelay: 8
   levelStartDelay: 1

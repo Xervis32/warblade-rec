@@ -56,14 +56,14 @@ public class Enemy : Entity
 
         currentPoint = 0;
         enteringFormation = true;
-        shootTimer = Random.Range(2f, 10f);
+        shootTimer = Random.Range(5f, 15f);
     }
 
     private void Shoot()
     {
         //AudioManager.Instance.PlaySound(AudioManager.Instance.shoot);
         Instantiate(bulletPrefab, new Vector2(transform.position.x, transform.position.y - 0.5f), Quaternion.Euler(new Vector3(0, 0, -180)));
-        shootInterval = Random.Range(0.5f, 10f);
+        shootInterval = Random.Range(4f, 15f);
         shootTimer = shootInterval;
     }
 

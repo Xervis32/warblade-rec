@@ -4,10 +4,16 @@ using UnityEngine;
 public class EnemySpawnEntry
 {
     public GameObject enemyPrefab;
-    [Min(0)]
+    
+    public SpawnSide side;
+
+    [Header("Path")]
     public int pathIndex;
-    [Min(0)]
-    public int formationSlotIndex;
-    [Min(0f)]
+
+    [Header("Formation")]
+    public int row;
+    public int column;
+
+    [Header("Spawn Timing")]
     public float spawnDelay;
 }

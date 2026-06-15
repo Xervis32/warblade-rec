@@ -2,15 +2,33 @@ using UnityEngine;
 
 public class PathManager : MonoBehaviour
 {
-    [SerializeField] private Transform[] paths;
+    [SerializeField] private Transform[] leftPaths;
+    [SerializeField] private Transform[] rightPaths;
 
-    public Transform GetPath(int index)
+    public Transform GetPath(SpawnSide side, int index)
     {
-        if (index < 0 || index >= paths.Length)
+        Transform[] selectedPathsSide = null;
+
+        switch (side)
         {
-            Debug.LogError($"Path index {index} is out of bounds.");
+            case SpawnSide.Left:
+                selectedPathsSide = leftPaths;
+                break;
+
+            case SpawnSide.Right:
+                selectedPathsSide = rightPaths;
+                break;
+        }
+
+        if (selectedPathsSide == null)
+        {
             return null;
         }
-        return paths[index];
+
+        if (index < 0 || index >= selectedPathsSide.Length)
+        {
+            return null;
+        }
+        return selectedPathsSide[index];
     }
 }
