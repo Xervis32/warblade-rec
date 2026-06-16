@@ -3,6 +3,7 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 public class PlayerController : Entity
 {
@@ -11,21 +12,23 @@ public class PlayerController : Entity
     private Animator playerAnimator;
     private PolygonCollider2D playerCollider;
     [SerializeField] private GameObject destroyEffect;
-    [SerializeField] private PlayerBulletsPool bulletPool;
+    [SerializeField] private PlayerProjectilePoolManager bulletManager;
 
     [Header("Stats")]
-    [SerializeField] private float moveSpeed;
     [SerializeField] private int lifes;
-    private int maxLifes = 4;
+    [SerializeField] private float moveSpeed;
     public int bullets;
     public float bulletSpeed;
+    [SerializeField] private WeaponData currentWeapon;
+    private int maxLifes = 4;
     private int maxMoveSpeed = 8;
     private int maxBullets = 30;
 
     public bool isDead = false;
 
     [Header("Shooting")]
-    [SerializeField] private float fireCooldown = 0.2f;
+    [SerializeField] private Transform firePoint;
+
     [SerializeField] private bool autoFireEnabled = false;
 
     private float nextShootTime;
@@ -102,14 +105,49 @@ public class PlayerController : Entity
             return;
         }
 
-        nextShootTime = Time.time + fireCooldown;
-        //AudioManager.Instance.PlaySound(AudioManager.Instance.shoot);
-        if (bulletPool.GetPooledObject() != null)
+        if (bulletManager.ActiveBullets >= bullets)
         {
-            GameObject bullet = bulletPool.GetPooledObject();
-            bullet.transform.position = new Vector2(transform.position.x, -4);
-            bullet.SetActive(true);
+            return;
         }
+
+        nextShootTime = Time.time + currentWeapon.fireRate;
+
+        //AudioManager.Instance.PlaySound(AudioManager.Instance.shoot);
+
+        for (int i = 0; i < currentWeapon.angleOffsets.Length; i++)
+        {
+            PlayerProjectile projectile = bulletManager.GetProjectile(currentWeapon.projectilePrefab);
+
+            float xOffset = 0;
+
+            if (currentWeapon.projectilesPerShot % 2 == 0)
+            {
+                xOffset = (i - (currentWeapon.projectilesPerShot / 2 - 0.5f)) * 0.2f;
+                Debug.Log(xOffset);
+            }
+            projectile.transform.position = firePoint.position;
+            projectile.transform.position += new Vector3(xOffset, 0, 0);
+            Vector2 dir = Quaternion.Euler(0, 0, currentWeapon.angleOffsets[i]) * Vector2.up;
+
+            projectile.Init(dir, currentWeapon.speed + bulletSpeed, currentWeapon.damage);
+            projectile.gameObject.SetActive(true);
+        }
+
+        //foreach (float angle in currentWeapon.angleOffsets)
+        //{
+        //    PlayerProjectile projectile = bulletManager.GetProjectile(currentWeapon.projectilePrefab);
+
+        //    projectile.transform.position = firePoint.position;
+        //    Vector2 dir = Quaternion.Euler(0, 0, angle) * Vector2.up;
+
+        //    projectile.Init(dir, currentWeapon.speed + bulletSpeed, currentWeapon.damage);
+        //    projectile.gameObject.SetActive(true);
+        //}
+    }
+
+    public void SetWeapon(WeaponData newWeapon)
+    {
+        currentWeapon = newWeapon;
     }
 
     public void TakeDamage(int damage)
@@ -172,7 +210,6 @@ public class PlayerController : Entity
         if (bullets < maxBullets)
         {
             bullets += 1;
-            bulletPool.CreateNewBullet();
         } 
         else
         {
@@ -185,7 +222,6 @@ public class PlayerController : Entity
         if (bullets > 5)
         {
             bullets -= numberOfBullets;
-            bulletPool.DestroyExistingBullet(numberOfBullets);
         } 
     }
 
