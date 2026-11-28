@@ -4,6 +4,7 @@ public class PathManager : MonoBehaviour
 {
     [SerializeField] private Transform[] leftPaths;
     [SerializeField] private Transform[] rightPaths;
+    [SerializeField] private Transform[] centerPaths;
 
     public Transform GetPath(SpawnSide side, int index)
     {
@@ -17,6 +18,10 @@ public class PathManager : MonoBehaviour
 
             case SpawnSide.Right:
                 selectedPathsSide = rightPaths;
+                break;
+
+            case SpawnSide.Center:
+                selectedPathsSide = centerPaths;
                 break;
         }
 

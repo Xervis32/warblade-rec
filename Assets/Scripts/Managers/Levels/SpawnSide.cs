@@ -1,5 +1,6 @@
 public enum SpawnSide
 {
     Left,
-    Right
+    Right,
+    Center
 }

@@ -10,7 +10,7 @@ public class WeaponData : ScriptableObject
     public int damage = 1;
     public float speed = 2f;
     public float fireRate = 0.1f;
-    public int projectilesPerShot = 1;
 
+    [Header("Projectiles")]
     public float[] angleOffsets;
 }

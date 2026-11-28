@@ -15,9 +15,8 @@ MonoBehaviour:
   weaponName: Single Shot
   projectilePrefab: {fileID: 8642169690050716764, guid: e442d2fc5c29e5c4daf1ddcc10c8076d, type: 3}
   damage: 2
-  speed: 2
+  speed: 4
   fireRate: 0.1
-  projectilesPerShot: 3
   angleOffsets:
   - 20
   - 0

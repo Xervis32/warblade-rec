@@ -5,12 +5,13 @@ public class EnemySpawnEntry
 {
     public GameObject enemyPrefab;
     
-    public SpawnSide side;
 
     [Header("Path")]
+    public SpawnSide pathSide;
     public int pathIndex;
 
     [Header("Formation")]
+    public FormationSide formationSide;
     public int row;
     public int column;
 

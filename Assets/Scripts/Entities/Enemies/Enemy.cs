@@ -56,14 +56,14 @@ public class Enemy : Entity
 
         currentPoint = 0;
         enteringFormation = true;
-        shootTimer = Random.Range(5f, 15f);
+        shootTimer = Random.Range(3f, 15f);
     }
 
     private void Shoot()
     {
         //AudioManager.Instance.PlaySound(AudioManager.Instance.shoot);
         Instantiate(bulletPrefab, new Vector2(transform.position.x, transform.position.y - 0.5f), Quaternion.Euler(new Vector3(0, 0, -180)));
-        shootInterval = Random.Range(4f, 15f);
+        shootInterval = Random.Range(3f, 15f);
         shootTimer = shootInterval;
     }
 
@@ -88,6 +88,7 @@ public class Enemy : Entity
         randomDrop.Drop();
         Instantiate(destroyEffectPrefab, transform.position, transform.rotation);
         Destroy(gameObject);
+        LevelManager.Instance.UnregisterEnemy();
     }
 
     private void MoveAlongPath()
@@ -99,7 +100,7 @@ public class Enemy : Entity
 
         Quaternion targetRotation = Quaternion.Euler(0f, 0f, angle);
         transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, 360f * Time.deltaTime);
-        transform.position = Vector2.MoveTowards(transform.position, target.position, 2f * Time.deltaTime);
+        transform.position = Vector2.MoveTowards(transform.position, target.position, 3f * Time.deltaTime);
 
         if (Vector2.Distance(transform.position, target.position) < 0.1f)
         {

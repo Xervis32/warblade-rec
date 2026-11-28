@@ -9,10 +9,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2296074926901081068}
-  - component: {fileID: 2558849939232220030}
   - component: {fileID: 2918466393046232727}
   - component: {fileID: 8339465021061941978}
   - component: {fileID: 4492248806296368694}
+  - component: {fileID: 2558849939232220030}
   - component: {fileID: 3114358386527863892}
   m_Layer: 10
   m_Name: ExtraBullet
@@ -36,18 +36,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2558849939232220030
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1631921690458808536}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 383fd70fb0273b04787d5d8f7b1d2087, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ExtraBullet
 --- !u!61 &2918466393046232727
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -86,7 +74,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.4, y: 0.44}
+    oldSize: {x: 0.35, y: 0.385}
     newSize: {x: 1.4, y: 1.54}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -180,6 +168,18 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &2558849939232220030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1631921690458808536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 383fd70fb0273b04787d5d8f7b1d2087, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExtraBullet
 --- !u!114 &3114358386527863892
 MonoBehaviour:
   m_ObjectHideFlags: 0

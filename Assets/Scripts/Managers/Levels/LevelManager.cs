@@ -3,33 +3,40 @@ using UnityEngine;
 
 public class LevelManager : MonoBehaviour
 {
+    public static LevelManager Instance;
+
     [SerializeField] private LevelData[] levels;
     [SerializeField] private PathManager pathManager;
     [SerializeField] private FormationManager formationManager;
     [SerializeField] private Transform enemyParent;
 
     private int currentLevelIndex;
+    private int aliveEnemies;
 
-    private void Start()
+    private void Awake()
     {
-        StartGame();
+        if (Instance != null)
+        {
+            Destroy(gameObject);
+        }
+        else
+        {
+            Instance = this;
+        }
     }
 
+    [ContextMenu("Start Game")]
     public void StartGame()
     {
         currentLevelIndex = 0;
-        StartCoroutine(PlayLevels());
+        StartCoroutine(StartNextLevel());
     }
 
-    private IEnumerator PlayLevels()
+    private IEnumerator StartNextLevel()
     {
-        while (currentLevelIndex < levels.Length)
-        {
-            yield return StartCoroutine(PlayLevel(levels[currentLevelIndex]));
-            currentLevelIndex++;
-
-            yield return new WaitForSeconds(3f); // Delay between levels
-        }
+        yield return new WaitForSeconds(3f);
+        yield return StartCoroutine(PlayLevel(levels[currentLevelIndex]));
+        currentLevelIndex++;
     }
 
     private IEnumerator PlayLevel(LevelData level)
@@ -38,6 +45,8 @@ public class LevelManager : MonoBehaviour
         {
             yield break;
         }
+
+        yield return StartCoroutine(UIManager.Instance.ShowLevelText(level.levelName));
 
         foreach (WaveData wave in level.waves)
         {
@@ -63,8 +72,8 @@ public class LevelManager : MonoBehaviour
             Debug.LogError("Enemy prefab is null in spawn entry.");
             return;
         }
-        Transform path = pathManager.GetPath(entry.side, entry.pathIndex);
-        Transform formationSlot = formationManager.GetFormationSlot(entry.side, entry.row, entry.column);
+        Transform path = pathManager.GetPath(entry.pathSide, entry.pathIndex);
+        Transform formationSlot = formationManager.GetFormationSlot(entry.formationSide, entry.row, entry.column);
         if (path == null || formationSlot == null)
         {
             Debug.LogError("Invalid path or formation slot index in spawn entry.");
@@ -75,11 +84,26 @@ public class LevelManager : MonoBehaviour
         if (enemy != null)
         {
             enemy.Initialize(path, formationSlot);
+            RegisterEnemy();
         }
         else
         {
             Debug.LogError("Spawned object does not have an Enemy component.");
             Destroy(enemyObj);
+        }
+    }
+
+    public void RegisterEnemy()
+    {
+        aliveEnemies++;
+    }
+
+    public void UnregisterEnemy()
+    {
+        aliveEnemies--;
+        if (aliveEnemies <= 0)
+        {
+            StartCoroutine(StartNextLevel());
         }
     }
 }

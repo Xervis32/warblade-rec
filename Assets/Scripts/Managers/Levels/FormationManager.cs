@@ -5,17 +5,17 @@ public class FormationManager : MonoBehaviour
     [SerializeField] private Transform leftSlotsRoot;
     [SerializeField] private Transform rightSlotsRoot;
 
-    public Transform GetFormationSlot(SpawnSide side, int row, int column)
+    public Transform GetFormationSlot(FormationSide side, int row, int column)
     {
         Transform selectedSlotsSide = null;
 
         switch (side)
         {
-            case SpawnSide.Left:
+            case FormationSide.Left:
                 selectedSlotsSide = leftSlotsRoot;
                 break;
 
-            case SpawnSide.Right:
+            case FormationSide.Right:
                 selectedSlotsSide = rightSlotsRoot;
                 break;
         }

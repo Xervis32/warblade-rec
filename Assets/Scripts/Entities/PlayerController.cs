@@ -1,6 +1,8 @@
+using NUnit.Framework;
 using System;
 using System.Collections;
 using Unity.VisualScripting;
+using Unity.VisualScripting.Dependencies.Sqlite;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -13,26 +15,32 @@ public class PlayerController : Entity
     private PolygonCollider2D playerCollider;
     [SerializeField] private GameObject destroyEffect;
     [SerializeField] private PlayerProjectilePoolManager bulletManager;
+    [SerializeField] private GameObject playerHitbox;
 
     [Header("Stats")]
     [SerializeField] private int lifes;
     [SerializeField] private float moveSpeed;
     public int bullets;
-    public float bulletSpeed;
-    [SerializeField] private WeaponData currentWeapon;
+    public float bulletSpeed = 0f;
+    public float extraTime = 1f;
+    public int money = 0;
     private int maxLifes = 4;
     private int maxMoveSpeed = 8;
     private int maxBullets = 30;
+    private int MaxBulletSpeed = 3;
+    private int MaxExtraTime = 2;
+    private int MaxMoney = 9990;
 
     public bool isDead = false;
 
     [Header("Shooting")]
+    [SerializeField] private WeaponData currentWeapon;
     [SerializeField] private Transform firePoint;
-
     [SerializeField] private bool autoFireEnabled = false;
 
     private float nextShootTime;
-    private bool isFireButtonHeld; 
+    private bool isFireButtonHeld;
+    private Coroutine shieldCoroutine;
 
     private Vector2 moveInput;
 
@@ -42,7 +50,7 @@ public class PlayerController : Entity
         base.Awake();
         playerAnimator = GetComponent<Animator>();
         playerCollider = GetComponent<PolygonCollider2D>();
-     
+
         if (Instance != null)
         {
             Destroy(gameObject);
@@ -78,7 +86,7 @@ public class PlayerController : Entity
     private void OnMove(InputValue value)
     {
         if (!isDead)
-        { 
+        {
             moveInput = value.Get<Vector2>();
         }
     }
@@ -120,10 +128,9 @@ public class PlayerController : Entity
 
             float xOffset = 0;
 
-            if (currentWeapon.projectilesPerShot % 2 == 0)
+            if (currentWeapon.angleOffsets.Length % 2 == 0)
             {
-                xOffset = (i - (currentWeapon.projectilesPerShot / 2 - 0.5f)) * 0.2f;
-                Debug.Log(xOffset);
+                xOffset = (i - (currentWeapon.angleOffsets.Length / 2 - 0.5f)) * 0.2f;
             }
             projectile.transform.position = firePoint.position;
             projectile.transform.position += new Vector3(xOffset, 0, 0);
@@ -132,17 +139,6 @@ public class PlayerController : Entity
             projectile.Init(dir, currentWeapon.speed + bulletSpeed, currentWeapon.damage);
             projectile.gameObject.SetActive(true);
         }
-
-        //foreach (float angle in currentWeapon.angleOffsets)
-        //{
-        //    PlayerProjectile projectile = bulletManager.GetProjectile(currentWeapon.projectilePrefab);
-
-        //    projectile.transform.position = firePoint.position;
-        //    Vector2 dir = Quaternion.Euler(0, 0, angle) * Vector2.up;
-
-        //    projectile.Init(dir, currentWeapon.speed + bulletSpeed, currentWeapon.damage);
-        //    projectile.gameObject.SetActive(true);
-        //}
     }
 
     public void SetWeapon(WeaponData newWeapon)
@@ -164,9 +160,9 @@ public class PlayerController : Entity
         if (lifes <= 0)
         {
             GameManager.Instance.GameOver();
-        } 
+        }
         else
-        { 
+        {
             StartCoroutine(Respawn());
         }
     }
@@ -210,7 +206,7 @@ public class PlayerController : Entity
         if (bullets < maxBullets)
         {
             bullets += 1;
-        } 
+        }
         else
         {
             ScoreManager.Instance.AddScore(25000);
@@ -222,7 +218,7 @@ public class PlayerController : Entity
         if (bullets > 5)
         {
             bullets -= numberOfBullets;
-        } 
+        }
     }
 
     public void AddSpeed()
@@ -243,5 +239,69 @@ public class PlayerController : Entity
         {
             moveSpeed *= 0.8f;
         }
+    }
+
+    public void AddMoney(int amount)
+    {
+        if (money + amount <= MaxMoney)
+        {
+            money += amount;
+        }
+        else
+        {
+            money = MaxMoney;
+        }
+    }
+
+    public void RemoveMoney(int amount)
+    {
+        if (money - amount <= 0)
+        {
+            money = 0;
+
+        }
+        else
+        {
+            money -= amount;
+        }
+    }
+
+    public void AddBulletSpeed()
+    {
+        if (bulletSpeed < MaxBulletSpeed)
+        {
+            bulletSpeed += 0.4f;
+        }
+        else
+        {
+            ScoreManager.Instance.AddScore(25000);
+        }
+    }
+
+    public void RemoveBulletSpeed()
+    {
+        if (bulletSpeed > 0f)
+        {
+            bulletSpeed *= 0.8f;
+        }
+    }
+
+
+    [ContextMenu("Activate Shield")]
+    public void ActivateShield()
+    {
+        if (shieldCoroutine != null)
+        {
+            StopCoroutine(shieldCoroutine);
+        }
+        
+        shieldCoroutine = StartCoroutine(ShieldRoutine());
+    }
+
+    private IEnumerator ShieldRoutine()
+    {
+        playerHitbox.SetActive(false);
+        yield return new WaitForSeconds(6f * extraTime);
+        playerHitbox.SetActive(true);
     }
 }

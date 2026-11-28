@@ -16,62 +16,72 @@ MonoBehaviour:
   waves:
   - enemies:
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      side: 0
+      pathSide: 0
       pathIndex: 0
+      formationSide: 0
       row: 1
       column: 0
       spawnDelay: 0
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      side: 1
+      pathSide: 1
       pathIndex: 0
+      formationSide: 1
       row: 1
       column: 0
       spawnDelay: 0
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      side: 0
+      pathSide: 0
       pathIndex: 0
+      formationSide: 0
       row: 1
       column: 1
       spawnDelay: 0.4
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      side: 1
+      pathSide: 1
       pathIndex: 0
+      formationSide: 1
       row: 1
       column: 1
       spawnDelay: 0
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      side: 0
+      pathSide: 0
       pathIndex: 0
+      formationSide: 0
       row: 1
       column: 2
       spawnDelay: 0.4
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      side: 1
+      pathSide: 1
       pathIndex: 0
+      formationSide: 1
       row: 1
       column: 2
       spawnDelay: 0
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      side: 0
+      pathSide: 0
       pathIndex: 0
+      formationSide: 0
       row: 1
       column: 3
       spawnDelay: 0.4
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      side: 1
+      pathSide: 1
       pathIndex: 0
+      formationSide: 1
       row: 1
       column: 3
       spawnDelay: 0
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      side: 0
+      pathSide: 0
       pathIndex: 0
+      formationSide: 0
       row: 1
       column: 4
       spawnDelay: 0.4
     - enemyPrefab: {fileID: 4381575760056022610, guid: 85a9e7b0d0276694ca24d643205bdaee, type: 3}
-      side: 1
+      pathSide: 1
       pathIndex: 0
+      formationSide: 1
       row: 1
       column: 4
       spawnDelay: 0

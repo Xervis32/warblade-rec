@@ -15,9 +15,8 @@ MonoBehaviour:
   weaponName: Double Shot
   projectilePrefab: {fileID: 8642169690050716764, guid: 98f555649dd19104aa857dd7839a02c5, type: 3}
   damage: 2
-  speed: 2
+  speed: 4
   fireRate: 0.1
-  projectilesPerShot: 2
   angleOffsets:
   - 0
   - 0

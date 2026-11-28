@@ -14,10 +14,9 @@ public class EnemyBullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            PlayerController player = collision.gameObject.GetComponent<PlayerController>();
-            if (player) player.TakeDamage(1);
+        if (collision.CompareTag("Player"))
+        { 
+            PlayerController.Instance.TakeDamage(1);
             Destroy(gameObject);
         }
     }
